@@ -1,429 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Miriyala Dinesh Siddha Karthikeya — Electronics and Communication Engineering, VLSI, embedded systems and software development." />
-  <meta name="theme-color" content="#080a0e" />
-  <title>Dinesh Karthikeya | ECE & VLSI Portfolio</title>
-  <style>
-    :root {
-      --bg: #080a0e;
-      --panel: #11151d;
-      --panel-2: #171d27;
-      --text: #f4f6fb;
-      --muted: #aab3c2;
-      --yellow: #ffd43b;
-      --yellow-2: #ffea91;
-      --line: rgba(255,255,255,.10);
-      --radius: 18px;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0; color: var(--text); background:
-        radial-gradient(circle at 85% 5%, rgba(255,212,59,.10), transparent 26rem),
-        radial-gradient(circle at 5% 30%, rgba(65,105,225,.08), transparent 24rem), var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
-      background: rgba(8,10,14,.88); border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
-    .brand span { color: var(--yellow); }
-    .navlinks { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: .92rem; }
-    .navlinks a:hover { color: var(--yellow); }
-    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .btn {
-      border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px; cursor: pointer;
-      color: var(--text); background: var(--panel-2); font-weight: 750; transition: .2s ease;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: var(--yellow); }
-    .btn.primary { color: #15120a; background: var(--yellow); border-color: var(--yellow); }
-    .btn.small { padding: 7px 11px; font-size: .83rem; }
-    .hero { padding: 82px 0 62px; }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 45px; align-items: center; }
-    .eyebrow { color: var(--yellow); font-size: .82rem; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.055em; margin: 14px 0 18px; }
-    h1 .accent { color: var(--yellow); }
-    .hero p { color: var(--muted); max-width: 720px; font-size: 1.08rem; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
-    .photo-wrap { display: grid; justify-items: center; gap: 12px; }
-    .photo-frame {
-      width: min(270px, 70vw); aspect-ratio: 1; overflow: hidden; border-radius: 28px;
-      border: 2px solid rgba(255,212,59,.75); background: linear-gradient(145deg,#272b34,#11151d);
-      box-shadow: 0 25px 90px rgba(255,212,59,.10); display: grid; place-items: center;
-    }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .photo-placeholder { font-size: 4.8rem; font-weight: 950; color: var(--yellow); letter-spacing: -.08em; }
-    .photo-note { color: var(--muted); font-size: .82rem; text-align: center; }
-    .quick-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 38px; }
-    .fact { background: rgba(17,21,29,.85); border: 1px solid var(--line); padding: 15px; border-radius: 14px; }
-    .fact strong { display: block; color: var(--yellow); font-size: 1.15rem; }
-    .fact span { color: var(--muted); font-size: .82rem; }
-    section { padding: 58px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { margin: 5px 0 8px; font-size: clamp(1.8rem,4vw,2.6rem); letter-spacing: -.04em; }
-    .section-head p { margin: 0; color: var(--muted); max-width: 760px; }
-    .grid { display: grid; gap: 16px; }
-    .two { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .three { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .card { background: linear-gradient(145deg,rgba(23,29,39,.96),rgba(14,18,25,.96)); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
-    .card p { margin: 0; color: var(--muted); }
-    .card .meta { color: var(--yellow); font-size: .82rem; font-weight: 800; margin-bottom: 8px; }
-    .taglist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
-    .tag { font-size: .78rem; color: var(--yellow-2); background: rgba(255,212,59,.09); border: 1px solid rgba(255,212,59,.22); border-radius: 999px; padding: 5px 10px; }
-    .skill-group h3 { color: var(--yellow); }
-    .timeline { border-left: 1px solid rgba(255,212,59,.42); margin-left: 8px; padding-left: 22px; display: grid; gap: 18px; }
-    .timeline-item { position: relative; }
-    .timeline-item::before { content: ""; position: absolute; width: 10px; height: 10px; left: -28px; top: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(255,212,59,.10); }
-    .timeline-item h3 { margin: 0; }
-    .timeline-item .date { color: var(--yellow); font-size: .83rem; font-weight: 800; }
-    .timeline-item p { color: var(--muted); margin: 6px 0 0; }
-    .roadmap { counter-reset: step; }
-    .roadmap .card { position: relative; padding-left: 66px; }
-    .roadmap .card::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 20px; color: var(--yellow); font-weight: 950; font-size: 1.2rem; }
-    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .contact-lines { display: grid; gap: 7px; color: var(--muted); overflow-wrap: anywhere; }
-    .contact-lines strong { color: var(--text); }
-    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; font-size: .88rem; }
-    .edit-only { display: none !important; }
-    body.editing .edit-only { display: inline-flex !important; }
-    body.editing [data-editable="true"] { outline: 1px dashed rgba(255,212,59,.45); outline-offset: 3px; border-radius: 3px; cursor: text; }
-    .project-delete { display: none; margin-top: 12px; }
-    body.editing .project-delete { display: inline-flex; }
-    #photoInput, #importInput { display: none; }
-    .notice { color: var(--muted); font-size: .82rem; margin-top: 12px; }
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .photo-wrap { grid-row: 1; }
-      .photo-frame { width: 190px; }
-      .navlinks { display: none; }
-      .three { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    }
-    @media (max-width: 600px) {
-      .wrap { width: min(100% - 28px, var(--max)); }
-      .nav { min-height: 64px; }
-      .brand { font-size: .9rem; }
-      .actions .btn { padding: 8px 10px; font-size: .78rem; }
-      .hero { padding: 48px 0 35px; }
-      section { padding: 42px 0; }
-      .quick-facts, .two, .three { grid-template-columns: 1fr; }
-      .card { padding: 18px; }
-    }
-    @media print {
-      .topbar, .hero-buttons, .photo-note, .edit-only, .project-delete { display: none !important; }
-      body { background: #fff; color: #111; }
-      .card, .fact { background: #fff; color: #111; border: 1px solid #ccc; break-inside: avoid; }
-      .card p, .section-head p, .hero p, .contact-lines, footer { color: #333; }
-      section { padding: 25px 0; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home">DINESH<span>.</span></a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Training</a><a href="#projects">Projects</a><a href="#roadmap">Future Scope</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="actions">
-        <button class="btn small" id="editBtn" type="button">Edit website</button>
-        <button class="btn small" id="saveBtn" type="button" title="Save changes in this browser">Save</button>
-      </div>
-    </div>
+  <header class="nav">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav id="nav"></nav>
+    <button id="theme" aria-label="Toggle theme">&#9680;</button>
   </header>
 
-  <main id="mainContent">
-    <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <div class="eyebrow" data-editable="true" data-key="eyebrow">ECE STUDENT · VLSI · EMBEDDED · SOFTWARE</div>
-            <h1><span data-editable="true" data-key="firstName">Miriyala Dinesh</span><br><span class="accent" data-editable="true" data-key="lastName">Siddha Karthikeya</span></h1>
-            <p data-editable="true" data-key="intro">Final-year Electronics and Communication Engineering student at KHIT, interested in VLSI/RTL design, embedded systems, IoT, and software development. I enjoy building practical projects and continuously strengthening my engineering skills.</p>
-            <div class="hero-buttons">
-              <a class="btn primary" href="#projects">Explore my projects</a>
-              <a class="btn" href="#contact">Contact me</a>
-              <button class="btn edit-only" id="printBtn" type="button">Print / Save PDF</button>
-            </div>
-            <div class="quick-facts">
-              <div class="fact"><strong data-editable="true" data-key="degree">B.Tech ECE</strong><span>KHIT · JNTUK</span></div>
-              <div class="fact"><strong data-editable="true" data-key="cgpa">7.78 / 10</strong><span>Current CGPA (resume)</span></div>
-              <div class="fact"><strong data-editable="true" data-key="graduation">2027</strong><span>Expected graduation</span></div>
-            </div>
-          </div>
-          <div class="photo-wrap">
-            <div class="photo-frame">
-              <div class="photo-placeholder" id="photoPlaceholder">DK</div>
-              <img id="profilePhoto" alt="Profile photo of Dinesh Karthikeya" />
-            </div>
-            <label class="btn small" for="photoInput">Upload / change DP</label>
-            <input id="photoInput" type="file" accept="image/*" />
-            <div class="photo-note">Choose a clear professional headshot.<br>Your photo is saved only in this browser.</div>
-          </div>
-        </div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow" id="location"></p>
+        <h1 id="name"></h1>
+        <h2 id="role"></h2>
+        <p id="tagline" class="lead"></p>
+        <div class="cta" id="cta"></div>
+      </div>
+      <div class="dp-wrap">
+        <img id="dp" alt="Profile photo">
+        <div id="dp-fallback" class="dp-fallback" hidden></div>
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Profile</div><h2>About me</h2><p data-editable="true" data-key="aboutText">I am pursuing B.Tech in Electronics and Communication Engineering at Kallam Haranadhareddy Institute of Technology (KHIT), affiliated with JNTUK. My interests include digital electronics, VLSI, embedded systems, IoT, Python, and full-stack development. I am looking for opportunities where I can learn from real engineering teams and contribute to useful products.</p></div>
-        <div class="grid two">
-          <article class="card"><div class="meta">EDUCATION</div><h3 data-editable="true" data-key="educationTitle">B.Tech – Electronics and Communication Engineering</h3><p data-editable="true" data-key="educationText">Kallam Haranadhareddy Institute of Technology (KHIT), JNTUK · 2023–2027 · CGPA: 7.78/10</p></article>
-          <article class="card"><div class="meta">CAREER INTEREST</div><h3 data-editable="true" data-key="careerTitle">Aspiring VLSI / RTL Design Engineer</h3><p data-editable="true" data-key="careerText">Open to entry-level opportunities and internships in RTL/digital design, VLSI, embedded systems, electronics, and software development.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">What I work with</div><h2>Technical skills</h2><p>Edit these skills as you complete more coursework and projects. Keep only tools you can confidently discuss in an interview.</p></div>
-        <div class="grid three">
-          <article class="card skill-group"><h3>Programming</h3><p data-editable="true" data-key="skillsProgramming">Python, C, Assembly Language, Verilog, MATLAB</p><div class="taglist"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Verilog</span></div></article>
-          <article class="card skill-group"><h3>Web development</h3><p data-editable="true" data-key="skillsWeb">HTML, CSS, JavaScript, React.js, Node.js, Flask</p><div class="taglist"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Flask</span></div></article>
-          <article class="card skill-group"><h3>Database & analytics</h3><p data-editable="true" data-key="skillsData">MongoDB, SQL, Microsoft Excel, Power BI, Tableau</p><div class="taglist"><span class="tag">MongoDB</span><span class="tag">SQL</span><span class="tag">Power BI</span></div></article>
-          <article class="card skill-group"><h3>EDA & developer tools</h3><p data-editable="true" data-key="skillsTools">Xilinx Vivado, Git, GitHub, Visual Studio Code, Linux</p><div class="taglist"><span class="tag">Vivado</span><span class="tag">Git</span><span class="tag">Linux</span></div></article>
-          <article class="card skill-group"><h3>Core ECE</h3><p data-editable="true" data-key="skillsECE">Digital Electronics, Analog Electronics, Communication Systems, VLSI, Embedded Systems</p><div class="taglist"><span class="tag">Digital</span><span class="tag">VLSI</span><span class="tag">Embedded</span></div></article>
-          <article class="card skill-group"><h3>Engineering interests</h3><p data-editable="true" data-key="skillsInterests">RTL design, FPGA prototyping, IoT monitoring, AI/ML applications, defensive cybersecurity</p><div class="taglist"><span class="tag">RTL</span><span class="tag">FPGA</span><span class="tag">IoT</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Learning by doing</div><h2>Internships & training</h2><p>Training and internship details based on the resume information provided.</p></div>
-        <div class="timeline">
-          <div class="timeline-item"><div class="date" data-editable="true" data-key="exp1Date">APSCHE IIC · Full Stack Development</div><h3 data-editable="true" data-key="exp1Title">Full Stack Developer Intern</h3><p data-editable="true" data-key="exp1Text">Worked with the MERN stack (MongoDB, Express.js, React.js, and Node.js), developed application features, and gained practical exposure to frontend, backend, and database technologies.</p></div>
-          <div class="timeline-item"><div class="date" data-editable="true" data-key="exp2Date">SmartBridge / Smart Internz · Data Analytics and Tableau</div><h3 data-editable="true" data-key="exp2Title">Data Analytics Training</h3><p data-editable="true" data-key="exp2Text">Practised collecting, cleaning, organizing, and analysing data using Excel, SQL, Python, and Power BI/Tableau.</p></div>
-          <div class="timeline-item"><div class="date" data-editable="true" data-key="exp3Date">AICTE Portal</div><h3 data-editable="true" data-key="exp3Title">ServiceNow University – Industry-Oriented Training</h3><p data-editable="true" data-key="exp3Text">Completed online learning modules, practical activities, and assessments through the ServiceNow University learning portal.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects</h2><p>Describe your own contribution, implementation, tools, and measurable results when updating each project.</p></div>
-        <div class="grid two" id="projectGrid">
-          <article class="card" data-project-card><div class="meta">AI / MACHINE LEARNING</div><h3 data-editable="true">AI-Based Health Monitoring System</h3><p data-editable="true">Developed a real-time health monitoring concept using ESP32 and sensors to measure heart rate, SpO₂, and body temperature. Explored IoT connectivity and machine-learning-based analysis of abnormal readings.</p><div class="taglist"><span class="tag">ESP32</span><span class="tag">Sensors</span><span class="tag">IoT</span><span class="tag">Python / ML</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-          <article class="card" data-project-card><div class="meta">SENSORS / EMBEDDED</div><h3 data-editable="true">AI Safety Detection System Using Sensors</h3><p data-editable="true">Built a sensor-based safety-monitoring concept to identify potential hazards and unsafe conditions, using a microcontroller for environmental monitoring and real-time alerts.</p><div class="taglist"><span class="tag">Sensors</span><span class="tag">Microcontroller</span><span class="tag">Alerts</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-          <article class="card" data-project-card><div class="meta">RENEWABLE ENERGY</div><h3 data-editable="true">Solar Power Generation and Storage</h3><p data-editable="true">Designed a concept using solar panels to generate electricity and rechargeable batteries to store excess energy for use during night-time and cloudy periods.</p><div class="taglist"><span class="tag">Solar</span><span class="tag">Battery</span><span class="tag">Energy storage</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-          <article class="card" data-project-card><div class="meta">COMMUNITY SERVICE</div><h3 data-editable="true">Water Purification Awareness Project</h3><p data-editable="true">Studied local water quality concerns and explored filtration, boiling, sedimentation, chlorination, and UV treatment methods, along with safe-storage and hygiene awareness.</p><div class="taglist"><span class="tag">Water quality</span><span class="tag">Filtration</span><span class="tag">Community</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-          <article class="card" data-project-card><div class="meta">WEB APPLICATION</div><h3 data-editable="true">HouseHunt – Property Search Web App</h3><p data-editable="true">Built a MERN-stack property search application with user authentication and property-listing features.</p><div class="taglist"><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node.js</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-          <article class="card" data-project-card><div class="meta">IN PROGRESS · DEFENSIVE CYBERSECURITY</div><h3 data-editable="true">AI Cybersecurity Threat Detection</h3><p data-editable="true">Current learning project focused on analysing security events and network activity to identify suspicious behaviour in an authorized defensive environment. Add implementation details only after each feature is completed and tested.</p><div class="taglist"><span class="tag">Python</span><span class="tag">AI / ML</span><span class="tag">Security monitoring</span></div><button class="btn small project-delete" type="button">Delete project</button></article>
-        </div>
-        <div class="actions edit-only" style="margin-top:16px"><button class="btn primary" id="addProjectBtn" type="button">+ Add project</button></div>
-      </div>
-    </section>
-
-    <section id="certifications">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Continuous learning</div><h2>Certifications & achievements</h2></div>
-        <div class="grid two">
-          <article class="card"><h3>Certifications / courses</h3><p data-editable="true" data-key="certificationsText">Full Stack Development – SmartBridge (APSCHE IIC); Data Analytics and Tableau – Smart Internz; ServiceNow University – AICTE Portal; Python – CodeTantra; Introduction to IoT – NPTEL SWAYAM; Digital STEM Application – NASSCOM Academy; VLSI – Infosys Springboard; Introduction to IoT and Digital Transformation – Cisco Networking Academy; Embedded Systems – Simplilearn SkillUp; Arduino and IoT – Tech 6 Sense.</p></article>
-          <article class="card"><h3>Achievements</h3><p data-editable="true" data-key="achievementsText">Completed the Wadhwani Ignite India 5.0 program. Participated in technical projects, internship programs, and skill-development activities. Developed academic projects involving AI/ML, Python, Flask, ESP32, and IoT.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Future scope · learning roadmap</div><h2>What I am building towards</h2><p>This section is a forward-looking plan, not a claim that every item is already completed. Update the status as you finish each milestone.</p></div>
-        <div class="grid two roadmap">
-          <article class="card"><h3>RTL & digital design</h3><p data-editable="true" data-key="roadmap1">Strengthen Verilog and SystemVerilog. Build and verify practical RTL blocks such as counters, FSMs, FIFO, UART, and SPI. Create self-checking testbenches and document simulation results.</p></article>
-          <article class="card"><h3>FPGA & EDA workflow</h3><p data-editable="true" data-key="roadmap2">Practise the FPGA design flow in Xilinx Vivado: simulation, synthesis, constraints, implementation, timing reports, and board-level demonstration where hardware is available.</p></article>
-          <article class="card"><h3>Embedded systems & IoT</h3><p data-editable="true" data-key="roadmap3">Develop embedded C skills and build ESP32/Arduino projects with sensor interfacing, communication protocols, reliable data logging, and dashboards.</p></article>
-          <article class="card"><h3>Software & AI projects</h3><p data-editable="true" data-key="roadmap4">Improve Python, APIs, databases, and deployment. Complete end-to-end projects with clean code, tests, documentation, and working demos.</p></article>
-          <article class="card"><h3>Portfolio & GitHub</h3><p data-editable="true" data-key="roadmap5">Publish project repositories with README files, architecture diagrams, screenshots, setup steps, test evidence, and demo links. Keep the portfolio and resume aligned.</p></article>
-          <article class="card"><h3>Career preparation</h3><p data-editable="true" data-key="roadmap6">Prepare for VLSI/RTL, embedded, electronics, and software roles through core-subject revision, problem-solving practice, mock interviews, and consistent project work.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact</h2><p>Use the links below to reach me about internships, entry-level roles, projects, or collaboration.</p></div>
-        <div class="card contact-box">
-          <div class="contact-lines">
-            <div><strong>Email:</strong> <a data-key="emailLink" href="mailto:dineshm3344@gmail.com">dineshm3344@gmail.com</a></div>
-            <div><strong>Phone:</strong> <a data-key="phoneLink" href="tel:+919398990181">+91 93989 90181</a></div>
-            <div><strong>Location:</strong> <span data-editable="true" data-key="location">Guntur, Andhra Pradesh, India</span></div>
-            <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sv-dinesh-siddha-karthikeya-miriyala-3016a8331/" target="_blank" rel="noopener">View LinkedIn profile</a></div>
-            <div><strong>GitHub:</strong> <a href="https://github.com/dineshm33" target="_blank" rel="noopener">github.com/dineshm33</a></div>
-          </div>
-          <a class="btn primary" href="mailto:dineshm3344@gmail.com">Send an email</a>
-        </div>
-      </div>
-    </section>
+    <section id="about"><h3>About</h3><div id="about-body"></div></section>
+    <section id="skills"><h3>Skills</h3><div id="skills-body"></div></section>
+    <section id="experience"><h3>Experience</h3><div id="experience-body" class="timeline"></div></section>
+    <section id="projects"><h3>Projects</h3><div id="projects-body" class="grid"></div></section>
+    <section id="education"><h3>Education</h3><div id="education-body" class="timeline"></div></section>
+    <section id="certificates"><h3>Certificates</h3><div id="certificates-body" class="grid"></div></section>
+    <section id="blog"><h3>Blog</h3><div id="blog-body" class="grid"></div></section>
+    <section id="contact"><h3>Contact</h3><div id="contact-body"></div></section>
   </main>
 
-  <footer><div class="wrap">© <span id="year"></span> Miriyala Dinesh Siddha Karthikeya · Built with HTML, CSS and JavaScript.</div></footer>
+  <footer id="footer"></footer>
 
-  <script>
-    const STORAGE_KEY = "dineshPortfolioV1";
-    const PHOTO_KEY = "dineshPortfolioPhotoV1";
-    const body = document.body;
-    const editBtn = document.getElementById("editBtn");
-    const saveBtn = document.getElementById("saveBtn");
-    const projectGrid = document.getElementById("projectGrid");
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function setEditing(enabled) {
-      body.classList.toggle("editing", enabled);
-      document.querySelectorAll("[data-editable='true']").forEach(el => {
-        el.contentEditable = enabled ? "true" : "false";
-        el.spellcheck = enabled;
-      });
-      projectGrid.querySelectorAll("h3, p, .meta").forEach(el => {
-        el.contentEditable = enabled ? "true" : "false";
-        el.spellcheck = enabled;
-      });
-      editBtn.textContent = enabled ? "Finish editing" : "Edit website";
-    }
-
-    function collectContent() {
-      const fields = {};
-      document.querySelectorAll("[data-key]").forEach(el => {
-        if (el.dataset.key === "emailLink" || el.dataset.key === "phoneLink") return;
-        fields[el.dataset.key] = el.innerText.trim();
-      });
-      const projects = [...projectGrid.querySelectorAll("[data-project-card]")].map(card => ({
-        meta: card.querySelector(".meta")?.innerText.trim() || "PROJECT",
-        title: card.querySelector("h3")?.innerText.trim() || "Untitled project",
-        description: card.querySelector("p")?.innerText.trim() || "Add project description.",
-        tags: [...card.querySelectorAll(".tag")].map(t => t.innerText.trim())
-      }));
-      return { fields, projects };
-    }
-
-    function applyFields(fields = {}) {
-      Object.entries(fields).forEach(([key, value]) => {
-        const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
-        if (el && typeof value === "string") el.textContent = value;
-      });
-    }
-
-    function renderProjects(projects) {
-      if (!Array.isArray(projects)) return;
-      projectGrid.innerHTML = "";
-      projects.forEach(project => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.projectCard = "";
-        const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = project.meta || "PROJECT";
-        const title = document.createElement("h3"); title.textContent = project.title || "Untitled project";
-        const desc = document.createElement("p"); desc.textContent = project.description || "Add a description.";
-        const tags = document.createElement("div"); tags.className = "taglist";
-        (project.tags || []).forEach(tag => { const s = document.createElement("span"); s.className = "tag"; s.textContent = tag; tags.appendChild(s); });
-        const del = document.createElement("button"); del.className = "btn small project-delete"; del.type = "button"; del.textContent = "Delete project";
-        card.append(meta, title, desc, tags, del); projectGrid.appendChild(card);
-      });
-      setEditing(body.classList.contains("editing"));
-    }
-
-    function savePortfolio(showMessage = true) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectContent()));
-        if (showMessage) alert("Saved in this browser. Export a backup if you want to move it to another device.");
-      } catch (err) {
-        alert("Could not save. Your browser storage may be full. Try using a smaller profile photo.");
-      }
-    }
-
-    function loadPortfolio() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved) { applyFields(saved.fields || {}); renderProjects(saved.projects || []); }
-        const photo = localStorage.getItem(PHOTO_KEY);
-        if (photo) showPhoto(photo);
-      } catch (err) { console.warn("Saved portfolio could not be loaded", err); }
-    }
-
-    function showPhoto(src) {
-      const img = document.getElementById("profilePhoto");
-      img.src = src; img.style.display = "block";
-      document.getElementById("photoPlaceholder").style.display = "none";
-    }
-
-    editBtn.addEventListener("click", () => {
-      const isEditing = !body.classList.contains("editing");
-      setEditing(isEditing);
-      if (!isEditing) savePortfolio(false);
-    });
-    saveBtn.addEventListener("click", () => savePortfolio(true));
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
-
-    document.getElementById("photoInput").addEventListener("change", event => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) { alert("Please select an image file."); return; }
-      if (file.size > 5 * 1024 * 1024) { alert("Please choose an image smaller than 5 MB."); return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        try { localStorage.setItem(PHOTO_KEY, reader.result); showPhoto(reader.result); }
-        catch (err) { alert("Photo could not be saved. Try a smaller image."); }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("addProjectBtn").addEventListener("click", () => {
-      const title = prompt("Project title:"); if (!title) return;
-      const description = prompt("Short project description:") || "Add details about your work, tools and result.";
-      const card = document.createElement("article"); card.className = "card"; card.dataset.projectCard = "";
-      const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = "NEW PROJECT";
-      const h3 = document.createElement("h3"); h3.textContent = title;
-      const p = document.createElement("p"); p.textContent = description;
-      const tags = document.createElement("div"); tags.className = "taglist";
-      const del = document.createElement("button"); del.className = "btn small project-delete"; del.type = "button"; del.textContent = "Delete project";
-      card.append(meta, h3, p, tags, del); projectGrid.appendChild(card); setEditing(true);
-    });
-
-    projectGrid.addEventListener("click", event => {
-      if (event.target.classList.contains("project-delete")) {
-        if (confirm("Delete this project card?")) event.target.closest("[data-project-card]").remove();
-      }
-    });
-
-    // Export / import editable portfolio content as a JSON backup.
-    const backupButtons = document.createElement("div");
-    backupButtons.className = "actions edit-only";
-    backupButtons.style.cssText = "justify-content:center; margin: 0 auto 28px;";
-    const exportBtn = document.createElement("button"); exportBtn.className = "btn small"; exportBtn.textContent = "Export backup";
-    const importLabel = document.createElement("label"); importLabel.className = "btn small"; importLabel.textContent = "Import backup"; importLabel.htmlFor = "importInput";
-    const importInput = document.createElement("input"); importInput.type = "file"; importInput.id = "importInput"; importInput.accept = "application/json,.json";
-    exportBtn.addEventListener("click", () => {
-      const data = { ...collectContent(), photo: localStorage.getItem(PHOTO_KEY) || null };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob); const a = document.createElement("a");
-      a.href = url; a.download = "dinesh-portfolio-backup.json"; a.click(); URL.revokeObjectURL(url);
-    });
-    importInput.addEventListener("change", event => {
-      const file = event.target.files && event.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result); applyFields(data.fields || {}); renderProjects(data.projects || []);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ fields: data.fields || {}, projects: data.projects || [] }));
-          if (data.photo) { localStorage.setItem(PHOTO_KEY, data.photo); showPhoto(data.photo); }
-          alert("Backup imported.");
-        } catch (err) { alert("Invalid backup file."); }
-      };
-      reader.readAsText(file);
-    });
-    backupButtons.append(exportBtn, importLabel, importInput);
-    document.querySelector("footer .wrap").before(backupButtons);
-
-    loadPortfolio();
-    setEditing(false);
-  </script>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
